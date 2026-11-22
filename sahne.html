@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaktik Barınak · Ortak Gemi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Öğretmenin projeksiyon ekranı: bütün sınıfın yaratıkları tek gemide. Açık tema. */
+  :root { --ink: #2E2A4F; --muted: #6B6488; --lav: #D3C4FF; --vio: #7B5CFF; --paper: #FDFCFF; --line: #E4DEF5; --bad: #D23F2C; --ok: #128A67; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: 'Nunito', system-ui, sans-serif; color: var(--ink); background-color: #E9E5FF; background-image: radial-gradient(#D2C8FF 1.5px, transparent 1.5px), radial-gradient(#fff 1px, transparent 1px); background-size: 22px 22px, 37px 37px; background-position: 0 0, 11px 7px; display: flex; flex-direction: column; }
+  button, input, textarea { font: inherit; color: inherit; }
+  .btn { border: 2px solid var(--ink); background: #fff; border-radius: 8px; padding: 5px 12px; font-weight: 800; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); white-space: nowrap; }
+  .btn:hover { background: #F3EFFF; }
+  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.go { background: var(--vio); color: #fff; }
+  .btn.on { background: var(--lav); }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 16px; background: var(--paper); border-bottom: 3px solid var(--ink); }
+  header h1 { font: 700 24px 'Space Grotesk', sans-serif; margin: 0; display: flex; align-items: center; gap: 8px; }
+  header h1 small { font: 700 14px 'Nunito', sans-serif; color: var(--muted); }
+  .baglan { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  .baglan input { width: 150px; border: 2px solid var(--ink); border-radius: 8px; padding: 5px 9px; font-weight: 800; text-transform: uppercase; }
+  .pill { font-weight: 800; font-size: 14px; border: 2px solid var(--ink); border-radius: 99px; padding: 3px 11px; background: #fff; white-space: nowrap; }
+  .pill.ok { background: #DDF6EC; } .pill.bad { background: #FFE5DF; } .pill.wait { background: #FFF3C4; }
+  .sayac { font: 700 30px 'Space Grotesk', sans-serif; min-width: 54px; text-align: center; }
+  .sayac small { display: block; font: 700 12px 'Nunito', sans-serif; color: var(--muted); margin-top: -4px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; padding: 8px 16px; align-items: center; }
+  nav .sep { flex: 1; }
+  nav .ipucu { font-size: 14px; font-weight: 700; color: var(--muted); }
+  main { flex: 1; position: relative; padding: 8px 16px 24px; overflow: hidden; }
+  main.gece { background: rgba(160, 140, 230, .22); }
+  main.alarm { background: rgba(255, 120, 150, .14); }
+  .bos { max-width: 640px; margin: 60px auto; text-align: center; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px; padding: 24px 28px; box-shadow: 5px 5px 0 var(--ink); }
+  .bos h2 { font: 700 28px 'Space Grotesk', sans-serif; margin: 0 0 8px; }
+  .bos p { font-size: 17px; margin: 0 0 8px; }
+  .bos code { background: #F3EFFF; border-radius: 6px; padding: 1px 7px; font-weight: 800; }
+  .gemi { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--w, 150px), 1fr)); gap: 14px 12px; align-content: start; }
+  .yr { position: relative; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 6px 6px 8px; text-align: center; margin-top: 46px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; animation: gel .9s cubic-bezier(.25, 1.4, .5, 1); }
+  .yr.yeni { background: #FFF6D6; }
+  .yr svg { width: 100%; height: auto; aspect-ratio: 1; display: block; overflow: visible; }
+  .yr b { display: block; font: 700 17px 'Space Grotesk', sans-serif; line-height: 1.1; }
+  .yr small { display: block; font-size: 12.5px; color: var(--muted); font-weight: 800; }
+  .yr.gizli { opacity: .25; }
+  .bub { position: absolute; bottom: calc(100% - 22px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 190px; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 9px; font-size: 13px; font-weight: 800; line-height: 1.25; box-shadow: 2px 2px 0 var(--ink); z-index: 2; animation: pop .3s ease-out both; animation-delay: var(--d, 0s); }
+  .bub::after { content: ''; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 10px; background: #fff; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
+  .meteor { position: fixed; top: -40px; width: 22px; height: 22px; border-radius: 50%; background: #FFB86B; border: 2.5px solid var(--ink); box-shadow: 13px -13px 0 -4px #FFD86B, 24px -24px 0 -7px #FFE9A8; pointer-events: none; z-index: 50; animation: met 1.8s ease-in forwards; }
+  .toasts { position: fixed; right: 16px; bottom: 16px; display: grid; gap: 8px; z-index: 60; }
+  .toast { background: #fff; border: 2.5px solid var(--ink); border-radius: 12px; padding: 8px 14px; font-weight: 800; box-shadow: 3px 3px 0 var(--ink); animation: pop .3s; }
+  .modal { position: fixed; inset: 0; background: rgba(46, 42, 79, .35); display: grid; place-items: center; z-index: 80; padding: 16px; }
+  .modal[hidden] { display: none; }
+  .kart { background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 18px 20px; width: min(560px, 100%); box-shadow: 6px 6px 0 var(--ink); max-height: 90vh; overflow: auto; }
+  .kart h3 { font: 700 22px 'Space Grotesk', sans-serif; margin: 0 0 6px; }
+  .kart p { margin: 0 0 8px; }
+  .kart textarea, .kart input { width: 100%; border: 2px solid var(--ink); border-radius: 8px; padding: 7px 9px; }
+  .kart textarea { min-height: 130px; font-family: monospace; font-size: 13px; }
+  .kart .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
+  .kart .sonuc { margin-top: 10px; display: flex; gap: 12px; align-items: center; }
+  .kart .sonuc svg { width: 110px; height: 110px; flex: none; }
+  .kart dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+  .kart dt { font-weight: 800; color: var(--muted); }
+  .kart dd { margin: 0; }
+  .h9c .bd { transform-origin: 60px 110px; }
+  .h9c.m-idle .bd { animation: nefes 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .h9c.m-talk .bd { animation: zipla .5s ease-in-out 3; }
+  .h9c.m-scared .bd { animation: titre .12s linear 10; }
+  .h9c.m-sleep .bd { animation: nefes 3.8s ease-in-out infinite; }
+  .h9c.m-awake .bd, .h9c.m-trick .bd { animation: suzul 2s ease-in-out infinite; }
+  @keyframes gel { from { transform: translate(-40vw, -60vh) rotate(-30deg) scale(.4); opacity: 0; } }
+  @keyframes pop { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+  @keyframes nefes { 50% { transform: scale(1.03, .97); } }
+  @keyframes zipla { 50% { transform: translateY(-10px); } }
+  @keyframes titre { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+  @keyframes suzul { 50% { transform: translateY(-7px); } }
+  @keyframes met { to { transform: translate(-220px, 110vh); opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) { .yr, .bub, .h9c .bd, .meteor { animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛸 Galaktik Barınak <small>· ortak gemi</small></h1>
+  <span class="pill" id="durum">Bağlı değil</span>
+  <div class="sayac" id="sayac">0<small>yaratık</small></div>
+  <form class="baglan" id="baglan"><label for="sinif"><b>Sınıf kodu</b></label><input id="sinif" maxlength="16" autocomplete="off" placeholder="ör. NYP-A1"><button class="btn go" type="submit">Bağlan</button></form>
+</header>
+<nav>
+  <button class="btn" data-mod="ses">🔊 Hep birlikte ses</button>
+  <button class="btn" data-mod="marifet">✨ Gösteri</button>
+  <button class="btn" data-mod="gece">🌙 Gece</button>
+  <button class="btn" data-mod="tehlike">☄️ Meteor alarmı</button>
+  <button class="btn" data-mod="">🙊 Sessiz</button>
+  <span class="sep"></span>
+  <span class="ipucu">Bir yaratığa tıklarsan gizlenir.</span>
+  <button class="btn" id="kodbtn">📋 Kod ekle</button>
+  <button class="btn" id="sorbtn">🔎 Numara sorgula</button>
+  <button class="btn" id="tambtn">⛶ Tam ekran</button>
+</nav>
+<main id="sahne"></main>
+<div class="toasts" id="toasts"></div>
+<div class="modal" id="modal" hidden><div class="kart" id="mkart"></div></div>
+
+<script src="hafta9-yaratik.js?v=9.0"></script>
+<script src="hafta9-bulut.js?v=9.0"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const Y = window.H9Yaratik, esc = Y.esc;
+  const kayitlar = {};      // Firebase'den gelenler: uid → kayıt
+  const elle = {};          // elle yapıştırılan yaratık kodları: anahtar → kayıt
+  let sinif = '', kapat = null, mod = '', gizli = new Set(), gorulen = null;
+
+  const gizliKey = () => 'nyp-sahne-gizli-' + sinif;
+  const gizliYukle = () => { try { gizli = new Set(JSON.parse(localStorage.getItem(gizliKey()) || '[]')); } catch (_) { gizli = new Set(); } };
+  const gizliKaydet = () => { try { localStorage.setItem(gizliKey(), JSON.stringify([...gizli])); } catch (_) { /* yok */ } };
+
+  function toast(t) {
+    const d = document.createElement('div'); d.className = 'toast'; d.textContent = t;
+    $('#toasts').appendChild(d);
+    while ($('#toasts').children.length > 4) $('#toasts').firstChild.remove();
+    setTimeout(() => d.remove(), 4200);
+  }
+  function durum(t, c) { const p = $('#durum'); p.textContent = t; p.className = 'pill ' + (c || ''); }
+  function modal(html) { $('#mkart').innerHTML = html; $('#modal').hidden = false; }
+  $('#modal').addEventListener('click', e => { if (e.target.id === 'modal' || e.target.closest('[data-kapat]')) $('#modal').hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').hidden = true; });
+
+  const hepsi = () => Object.entries(kayitlar).map(([k, v]) => Object.assign({ _k: k }, v))
+    .concat(Object.entries(elle).map(([k, v]) => Object.assign({ _k: k }, v)))
+    .filter(v => v && v.ad && Y.BY[v.tur])
+    .sort((a, b) => (a.zaman || 0) - (b.zaman || 0));
+  const RUH = { ses: 'talk', marifet: 'trick', gece: null, tehlike: 'scared' };
+
+  function ciz(yeniler) {
+    const L = hepsi(), box = $('#sahne');
+    $('#sayac').innerHTML = L.filter(v => !gizli.has(v._k)).length + '<small>yaratık</small>';
+    box.className = mod === 'gece' ? 'gece' : mod === 'tehlike' ? 'alarm' : '';
+    if (!L.length) {
+      box.innerHTML = `<div class="bos"><h2>Gemi bekliyor… 🛸</h2>${sinif ? `<p>Öğrenciler son görevde sınıf kodunu yazınca yaratıkları buraya uçacak.</p><p>Tahtaya yazın: <code>${esc(sinif)}</code></p>` : '<p>Yukarıya bir <b>sınıf kodu</b> yazıp <b>Bağlan</b>\'a basın (ör. <code>NYP-A1</code>). Aynı kodu tahtaya yazın; öğrenciler son görevde bu kodu girecek.</p>'}<p style="color:#6B6488;font-size:14px">Bağlantı yoksa öğrencilerin "yaratık kodu"nu 📋 Kod ekle ile elle de ekleyebilirsiniz.</p></div>`;
+      return;
+    }
+    const n = L.length, w = n > 40 ? 110 : n > 24 ? 130 : 160;
+    box.innerHTML = `<div class="gemi" style="--w:${w}px">${L.map((v, i) => {
+      const m = mod === 'gece' ? (/Zzz/.test(v.gece || '') ? 'sleep' : 'awake') : RUH[mod] || 'idle';
+      const metin = mod === 'ses' ? v.ses : mod === 'marifet' ? v.marifet : mod === 'gece' ? v.gece : mod === 'tehlike' ? v.tehlike : '';
+      const d = (i % 12) * 0.08;
+      return `<div class="yr ${gizli.has(v._k) ? 'gizli' : ''} ${yeniler && yeniler.has(v._k) ? 'yeni' : ''}" data-k="${esc(v._k)}" style="--d:${d}s" title="${esc(Y.BY[v.tur].tur)}">${metin && !gizli.has(v._k) ? `<div class="bub" style="--d:${d}s">${esc(metin)}</div>` : ''}${Y.cizim({ key: v.tur, renk: v.renk }, m)}<b>${gizli.has(v._k) ? '🙈' : esc(v.ad)}</b><small>${esc(Y.BY[v.tur].tur)}${v.bakici && !gizli.has(v._k) ? ' · ' + esc(v.bakici) : ''}</small></div>`;
+    }).join('')}</div>`;
+  }
+  function meteor() {
+    for (let i = 0; i < 12; i++) {
+      const m = document.createElement('div'); m.className = 'meteor';
+      m.style.left = (15 + Math.random() * 90) + 'vw'; m.style.animationDelay = (i * 0.15) + 's';
+      document.body.appendChild(m); setTimeout(() => m.remove(), 4000);
+    }
+  }
+
+  async function baglan(kod) {
+    if (!window.H9Bulut) { durum('Bağlantı modülü yok', 'bad'); return; }
+    const k = window.H9Bulut.temizSinif(kod);
+    if (!window.H9Bulut.SINIF_RE.test(k)) { toast('Sınıf kodu 3-16 karakter olmalı: harf, rakam ya da tire.'); return; }
+    if (kapat) { try { kapat(); } catch (_) { /* yok */ } kapat = null; }
+    Object.keys(kayitlar).forEach(x => delete kayitlar[x]);
+    sinif = k; gorulen = null; gizliYukle();
+    $('#sinif').value = k;
+    try { history.replaceState(null, '', '?sinif=' + encodeURIComponent(k)); } catch (_) { /* yok */ }
+    durum('Bağlanıyor…', 'wait'); ciz();
+    try {
+      kapat = await window.H9Bulut.dinle(k, veri => {
+        const yeniler = new Set();
+        Object.keys(kayitlar).forEach(x => { if (!veri[x]) delete kayitlar[x]; });
+        Object.entries(veri).forEach(([uid, v]) => {
+          if (gorulen && !gorulen.has(uid)) { yeniler.add(uid); toast(`🛸 ${v.ad || '?'} gemiye katıldı!`); }
+          kayitlar[uid] = v;
+        });
+        gorulen = new Set(Object.keys(veri));
+        durum('🟢 Canlı · ' + k, 'ok');
+        ciz(yeniler);
+      }, e => { durum('Okuma izni yok', 'bad'); toast('Firebase okumaya izin vermedi: ' + ((e && e.code) || e)); });
+    } catch (e) {
+      durum('Bağlanamadı', 'bad');
+      toast('Bağlanamadı: ' + ((e && (e.code || e.message)) || e) + ' · Kod ekle ile elle devam edebilirsiniz.');
+    }
+  }
+
+  $('#baglan').addEventListener('submit', e => { e.preventDefault(); baglan($('#sinif').value); });
+  document.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => {
+    mod = b.dataset.mod;
+    document.querySelectorAll('[data-mod]').forEach(x => x.classList.toggle('on', x === b && !!mod));
+    if (mod === 'tehlike') meteor();
+    ciz();
+  }));
+  $('#sahne').addEventListener('click', e => {
+    const y = e.target.closest('.yr'); if (!y) return;
+    const k = y.dataset.k;
+    if (gizli.has(k)) gizli.delete(k); else gizli.add(k);
+    gizliKaydet(); ciz();
+  });
+  $('#kodbtn').addEventListener('click', () => {
+    modal(`<h3>📋 Yaratık kodu ekle</h3><p>Bağlantısı olmayan öğrenciler son görevde bir <b>yaratık kodu</b> görür (GB9-… ile başlar). Bir ya da birden çok kodu buraya yapıştırın; her satıra bir kod.</p><textarea id="kodlar" placeholder="GB9-..."></textarea><div class="row"><button class="btn" data-kapat>Vazgeç</button><button class="btn go" id="kodekle">Ekle</button></div>`);
+    $('#kodlar').focus();
+    $('#kodekle').onclick = () => {
+      let n = 0, bad = 0;
+      $('#kodlar').value.split(/\s+/).filter(Boolean).forEach(t => {
+        const v = Y.coz(t);
+        if (v && Y.BY[v.tur]) { elle['kod-' + (v.kod || '') + '-' + (v.ad || '')] = Object.assign({ zaman: Date.now() + n }, v); n++; } else bad++;
+      });
+      $('#modal').hidden = true;
+      toast(`${n} yaratık eklendi${bad ? `, ${bad} kod okunamadı` : ''}.`);
+      ciz();
+    };
+  });
+  $('#sorbtn').addEventListener('click', () => {
+    modal(`<h3>🔎 Numara sorgula</h3><p>Bir okul numarasına hangi yaratığın düştüğünü gösterir; PDF'teki kimlik koduyla karşılaştırabilirsiniz.</p><input id="sorno" inputmode="numeric" placeholder="okul numarası"><div id="sorsonuc"></div><div class="row"><button class="btn" data-kapat>Kapat</button></div>`);
+    const i = $('#sorno'); i.focus();
+    i.addEventListener('input', () => {
+      const no = i.value.replace(/\D/g, '');
+      if (no.length < 3) { $('#sorsonuc').innerHTML = ''; return; }
+      const s = Y.spec(no);
+      $('#sorsonuc').innerHTML = `<div class="sonuc">${Y.cizim(s, 'idle')}<dl><dt>Kimlik</dt><dd><b>${esc(s.kod)}</b></dd><dt>Tür</dt><dd>${esc(s.tur)} (${esc(s.cls)})</dd><dt>Gezegen</dt><dd>${esc(s.gezegen)}</dd><dt>${esc(s.ozAd)}</dt><dd>${s.ozv}</dd><dt>Sesi</dt><dd>${esc(s.ses)}</dd></dl></div>`;
+    });
+  });
+  $('#tambtn').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); });
+
+  const q = new URLSearchParams(location.search).get('sinif');
+  ciz();
+  if (q) baglan(q);
+})();
+</script>
+</body>
+</html>

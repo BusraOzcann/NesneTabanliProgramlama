@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "barinak": {
+      "$sinif": {
+        ".read": "auth != null && $sinif.matches(/^[A-Z0-9-]{3,16}$/)",
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && $sinif.matches(/^[A-Z0-9-]{3,16}$/)",
+          ".validate": "newData.hasChildren(['ad', 'tur', 'zaman'])",
+          "ad": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24" },
+          "tur": { ".validate": "newData.isString() && newData.val().length <= 30" },
+          "renk": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2" },
+          "bakici": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "ses": { ".validate": "newData.isString() && newData.val().length <= 40" },
+          "tehlike": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "marifet": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "gece": { ".validate": "newData.isString() && newData.val().length <= 80" },
+          "enerji": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+          "kod": { ".validate": "newData.isString() && newData.val().length <= 12" },
+          "zaman": { ".validate": "newData.val() === now" },
+          "$diger": { ".validate": false }
+        }
+      }
+    }
+  }
+}
