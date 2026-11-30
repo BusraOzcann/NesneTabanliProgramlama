@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const CURRENT_WEEK = 9;
+  const CURRENT_WEEK = 10;
   const TOTAL_WEEKS = 14;
   const SIMS = {
     4: { screen: 'screen-w4', title: 'UML · Dino Vadisi', mount: el => window.Hafta4.mount(el), refresh: () => window.Hafta4.refresh() },
@@ -12,7 +12,8 @@
     6: { screen: 'screen-w6', title: 'Enum · Masal Mahallesi', mount: el => window.Hafta6.mount(el), refresh: () => window.Hafta6.refresh() },
     7: { screen: 'screen-w7', title: 'Çok Biçimlilik · Kantin Express', mount: el => window.Hafta7.mount(el), refresh: () => window.Hafta7.refresh() },
     8: { screen: 'screen-w8', title: 'OOP + UML · Kronos Ajansı', mount: el => window.Hafta8.mount(el), refresh: () => window.Hafta8.refresh() },
-    9: { screen: 'screen-w9', title: 'Kalıtım · Galaktik Barınak', mount: el => window.Hafta9.mount(el), refresh: () => window.Hafta9.refresh() }
+    9: { screen: 'screen-w9', title: 'Kalıtım · Galaktik Barınak', mount: el => window.Hafta9.mount(el), refresh: () => window.Hafta9.refresh() },
+    10: { screen: 'screen-w10', title: 'İstisnalar · Kayıp Kaynak Kodu', kilit: true, mount: el => window.Hafta10.mount(el), refresh: () => window.Hafta10.refresh() }
   };
 
   const screens = () => Array.from(document.querySelectorAll('#screen-home, [id^="screen-w"]'));
@@ -28,9 +29,16 @@
     const sim = SIMS[n];
     if (!sim) return;
     const el = document.getElementById(sim.screen);
-    if (!el.dataset.mounted) { sim.mount(el); el.dataset.mounted = '1'; } else sim.refresh();
     show(sim.screen);
     setHash('hafta' + n);
+    // Kilitli hafta: kodu şifreli; ders başında öğretmenin verdiği şifreyle açılır (kilit.js)
+    if (sim.kilit && !(window.NYPKilit && window.NYPKilit.acikMi(n))) {
+      if (!window.NYPKilit) { el.innerHTML = '<p style="padding:40px;text-align:center">Kilit modülü yüklenemedi. Sayfayı yenile.</p>'; return; }
+      el.dataset.mounted = '';
+      window.NYPKilit.goster(el, n, () => { el.innerHTML = ''; renderWeeks(); if (location.hash === '#hafta' + n) openWeek(n); });
+      return;
+    }
+    if (!el.dataset.mounted) { sim.mount(el); el.dataset.mounted = '1'; } else sim.refresh();
   }
   function home() { show('screen-home'); setHash(''); }
 
@@ -39,7 +47,8 @@
     let html = '';
     for (let n = 1; n <= TOTAL_WEEKS; n++) {
       if (SIMS[n]) {
-        html += `<button class="week ${n === CURRENT_WEEK ? 'now' : 'open'}" data-week="${n}"><b>${n}</b><span>${n === CURRENT_WEEK ? 'Bu hafta · ' : ''}${SIMS[n].title}</span></button>`;
+        const kilitli = SIMS[n].kilit && !(window.NYPKilit && window.NYPKilit.acikMi(n));
+        html += `<button class="week ${n === CURRENT_WEEK ? 'now' : 'open'}" data-week="${n}"><b>${n}</b><span>${n === CURRENT_WEEK ? 'Bu hafta · ' : ''}${kilitli ? '🔒 ' : ''}${SIMS[n].title}</span></button>`;
       } else if (n < CURRENT_WEEK) {
         html += `<div class="week past"><b>${n}</b><span>Simülasyon yok</span></div>`;
       } else {
@@ -47,17 +56,17 @@
       }
     }
     grid.innerHTML = html;
-    grid.addEventListener('click', e => {
-      const b = e.target.closest('[data-week]');
-      if (b) openWeek(+b.dataset.week);
-    });
   }
+  document.getElementById('week-grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-week]');
+    if (b) openWeek(+b.dataset.week);
+  });
 
   window.NYP = { home, openWeek };
   renderWeeks();
-  document.getElementById('go-w9').addEventListener('click', () => openWeek(9));
-  const art = document.getElementById('hero-art-w9');
-  if (art && window.Hafta9) art.innerHTML = window.Hafta9.heroArt();
+  document.getElementById('go-w10').addEventListener('click', () => openWeek(10));
+  const art = document.getElementById('hero-art-w10');
+  if (art && window.H10Makine) art.innerHTML = window.H10Makine.heroArt();
   function route() {
     const m = /^#hafta(\d+)$/.exec(location.hash);
     if (m && SIMS[+m[1]]) openWeek(+m[1]);
