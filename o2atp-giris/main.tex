@@ -1,0 +1,34 @@
+% Minimal wrapper to compile and preview the Introduction on its own.
+% In the real paper, copy the two \newcommand lines into your preamble
+% and use \input{introduction}.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\oatp}{O$^2$ATP}
+\newcommand{\TODO}[1]{\textcolor{red}{[#1]}}
+
+\begin{document}
+
+\input{introduction}
+
+\section{Literature review}\label{sec:literature}
+\input{literatur}
+
+% Dummy targets so the section references resolve in this standalone file.
+% Delete these when you move the Introduction into the full paper.
+\section{Background}\label{sec:background}
+\section{Pairwise operator analysis}\label{sec:pairwise}
+\section{The proposed model}\label{sec:model}
+\section{The MATLAB package}\label{sec:package}
+\section{Results}\label{sec:results}
+\section{Conclusion}\label{sec:conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

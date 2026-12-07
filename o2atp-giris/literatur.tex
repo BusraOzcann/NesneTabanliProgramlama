@@ -1,0 +1,25 @@
+% ===============================================================
+%  Literatür taraması -- kronolojik kuantum metasezgiseller
+%  (Türkçe taslak; gerekirse sonra İngilizceye çevrilecek)
+% ===============================================================
+
+\subsection{Quantum Annealing in the Transverse Ising Model}\label{subsec:literatur}
+
+Kadowaki ve Nishimori~\cite{kadowaki1998}, optimum duruma daha hızlı yakınsamak amacıyla klasik benzetimli tavlama (simulated annealing, SA) sürecine kuantum dalgalanmaları entegre etmiştir. Bu fikir enine alanlı Ising modeli (transverse Ising model) üzerinde test edilmiştir. Yazarlar, farklı spin etkileşimlerine sahip küçük boyutlu sistemler için zamana bağlı Schrödinger denklemini sayısal olarak çözmüştür. Sonuçlar klasik termal yöntemle karşılaştırılmış ve kuantum tavlama (quantum annealing, QA) yönteminin optimum çözüme daha yüksek olasılıkla yakınsadığı gözlemlenmiştir.
+
+Yöntemde optimizasyon problemi bir Hamiltonyen ile ifade edilmekte ve sisteme zamanla değişen bir kuantum terimi eklenmektedir:
+\begin{equation}
+  H(t) = \underbrace{-\sum_{i,j} J_{ij}\,\sigma_i^{z}\sigma_j^{z} - h\sum_{i}\sigma_i^{z}}_{H_0}
+         \;-\; \Gamma(t)\sum_{i}\sigma_i^{x},
+  \label{eq:qa_hamiltonian}
+\end{equation}
+Burada $H_0$ amaç fonksiyonunu temsil eden Ising Hamiltonyenidir. $J_{ij}$ spinler arasındaki etkileşimleri, $\sigma^{z}$ ve $\sigma^{x}$ ise Pauli operatörlerini göstermektedir. Up-down simetrisinden kaynaklanan dejenereliği ortadan kaldırmak için küçük bir boylamsal alan ($h=0.1$) eklenmiştir. Bu çalışmada kullanılan temel mekanizmalar şöyle özetlenebilir:
+(i)~\textit{Enine alan operatörü} ($-\Gamma(t)\sum_i\sigma_i^{x}$), durumlar arasında kuantum tünelleme sağlayan ve SA'daki sıcaklığın rolünü üstlenen kuantum dalgalanma operatörüdür;
+(ii)~\textit{tavlama çizelgesi} olarak enine alan zamanla azaltılmış ve $\Gamma(t)=c/t$, $c/\sqrt{t}$ ve $c/\log(t+1)$ biçimleri incelenmiştir;
+(iii)~\textit{başlangıç durumu}, büyük $\Gamma$ değerinde enine terimin taban durumu, yani tüm durumların eşit genlikli süperpozisyonu olarak seçilmiştir;
+(iv)~\textit{başarı ölçütü} olarak $H_0$'ın taban durumunda bulunma olasılığı $P_{\mathrm{QA}}(t)=|\langle g|\psi(t)\rangle|^{2}$ kullanılmıştır.
+Karşılaştırma için SA, Glauber tipi tek spin çevirme geçiş oranlarına sahip ana denklem (master equation) ile modellenmiş ve sıcaklık için aynı çizelge ($T(t)=\Gamma(t)$) kullanılmıştır.
+
+Deneyler $N=8$ spinli ferromanyetik, hüsrana uğramış (frustrated) ve Sherrington--Kirkpatrick spin camı modelleri üzerinde yürütülmüştür. $\Gamma(t)=T(t)=3/\sqrt{t}$ çizelgesinde QA taban duruma yakınsarken SA yerel bir minimumda takılı kalmıştır. Buna karşın $3/t$ gibi hızlı azalan bir çizelgede her iki yöntem de ara durumlarda takılmıştır. Bu durum, kuantum yaklaşımın başarısının operatörün kendisi kadar parametre çizelgesine de bağlı olduğunu göstermektedir. Yazarlar aynı çizelge kullanıldığında QA'nın hemen hemen tüm durumlarda taban duruma daha yüksek olasılıkla ulaştığını raporlamıştır. Bununla birlikte yöntemin önemli sınırlılıkları da belirtilmiştir: Schrödinger denkleminin tam çözümünün hesaplama maliyeti spin sayısıyla üstel ($2^{N}$) olarak artmaktadır. Ayrıca gezgin satıcı problemi gibi problemlerde enine alan teriminin doğrudan bir karşılığı bulunmamaktadır. Bu sınırlılıklar, kuantum mekaniği ilkelerini klasik bilgisayarlarda çalışan algoritmalara taşıyan kuantum esinli metasezgisellerin geliştirilmesine zemin hazırlamıştır. Nitekim tüm durumların eşit olasılıklı süperpozisyonundan başlama ve olasılıksal ölçüm fikirleri, sonraki kuantum esinli evrimsel algoritmaların temel bileşenleri haline gelmiştir~\cite{han2002}.
+
+\noindent\textbf{Özet:} \textit{Esin kaynağı:} kuantum adyabatik evrim ve tünelleme; \textit{kodlama:} Ising spinleri ($\sigma^{z}$ tabanı); \textit{operatörler:} enine alan (kuantum dalgalanma), tavlama çizelgesi $\Gamma(t)$, eşit süperpozisyonlu başlangıç, ölçüm; \textit{problem türü:} ayrık (spin sistemleri); \textit{karşılaştırma:} klasik SA.

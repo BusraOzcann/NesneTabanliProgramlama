@@ -20,7 +20,8 @@ import { fileURLToPath } from 'node:url';
 const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const n = String(process.argv[2] || '').trim();
 const KAYNAKLAR = {
-  10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js']
+  10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'],
+  11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js']
 };
 if (!KAYNAKLAR[n]) { console.error('Kullanım: node araclar/kilitle.mjs <hafta>   (bilinen: ' + Object.keys(KAYNAKLAR).join(', ') + ')'); process.exit(1); }
 

@@ -18,7 +18,7 @@ window.NYPKilit = (function () {
   'use strict';
 
   const DB = 'https://nyp-galaktik-barinak-default-rtdb.europe-west1.firebasedatabase.app';
-  const GLOBAL = { 10: 'Hafta10' };
+  const GLOBAL = { 10: 'Hafta10', 11: 'Hafta11' };
   const ANAHTAR_RE = /^[A-Z0-9]{4}-?[A-Z0-9]{4}-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/;
   const yerel = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -123,7 +123,7 @@ window.NYPKilit = (function () {
   }
 
   async function yerelAc(n) {
-    const dosyalar = { 10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'] }[n] || [];
+    const dosyalar = { 10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'], 11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'] }[n] || [];
     for (const d of dosyalar) {
       const r = await fetch(d + '?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(d + ' bulunamadı (bu bilgisayarda _gizli klasörü yok mu?).');
