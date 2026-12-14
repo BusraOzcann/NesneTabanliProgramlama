@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const CURRENT_WEEK = 11;
+  const CURRENT_WEEK = 12;
   const TOTAL_WEEKS = 14;
   const SIMS = {
     4: { screen: 'screen-w4', title: 'UML · Dino Vadisi', mount: el => window.Hafta4.mount(el), refresh: () => window.Hafta4.refresh() },
@@ -14,6 +14,7 @@
     8: { screen: 'screen-w8', title: 'OOP + UML · Kronos Ajansı', mount: el => window.Hafta8.mount(el), refresh: () => window.Hafta8.refresh() },
     9: { screen: 'screen-w9', title: 'Kalıtım · Galaktik Barınak', mount: el => window.Hafta9.mount(el), refresh: () => window.Hafta9.refresh() },
     10: { screen: 'screen-w10', title: 'İstisnalar · Kayıp Kaynak Kodu', kilit: true, mount: el => window.Hafta10.mount(el), refresh: () => window.Hafta10.refresh() },
+    12: { screen: 'screen-w12', title: 'Asansör Atölyesi · Nesneler Birlikte Çalışıyor', mount: el => window.Hafta12.mount(el), refresh: () => window.Hafta12.refresh() },
     11: { screen: 'screen-w11', title: 'Özel Metotlar · Nesnegram', kilit: true, mount: el => window.Hafta11.mount(el), refresh: () => window.Hafta11.refresh() }
   };
 
@@ -65,7 +66,7 @@
 
   window.NYP = { home, openWeek };
   renderWeeks();
-  document.getElementById('go-w11').addEventListener('click', () => openWeek(11));
+  document.getElementById('go-w12').addEventListener('click', () => openWeek(12));
   function route() {
     const m = /^#hafta(\d+)$/.exec(location.hash);
     if (m && SIMS[+m[1]]) openWeek(+m[1]);

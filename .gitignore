@@ -7,3 +7,16 @@ GitHub-icin-hazirla.bat
 
 # 10. haftadan itibaren: şifrelenmemiş kaynaklar ve kilit anahtarları — ASLA yükleme
 _gizli/
+
+# Yerel bağımlılıklar ve gizli ortam ayarları
+node_modules/
+.firebase/
+functions/.env*
+functions/.secret*
+*-debug.log
+
+.hafta12-yedek*/
+
+# Python geliştirme önbelleği
+__pycache__/
+*.py[cod]
