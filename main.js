@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const CURRENT_WEEK = 12;
+  const CURRENT_WEEK = 13;
   const TOTAL_WEEKS = 14;
   const SIMS = {
     4: { screen: 'screen-w4', title: 'UML · Dino Vadisi', mount: el => window.Hafta4.mount(el), refresh: () => window.Hafta4.refresh() },
@@ -14,10 +14,13 @@
     8: { screen: 'screen-w8', title: 'OOP + UML · Kronos Ajansı', mount: el => window.Hafta8.mount(el), refresh: () => window.Hafta8.refresh() },
     9: { screen: 'screen-w9', title: 'Kalıtım · Galaktik Barınak', mount: el => window.Hafta9.mount(el), refresh: () => window.Hafta9.refresh() },
     10: { screen: 'screen-w10', title: 'İstisnalar · Kayıp Kaynak Kodu', kilit: true, mount: el => window.Hafta10.mount(el), refresh: () => window.Hafta10.refresh() },
+    '13_v2': { screen: 'screen-w13v2', title: 'GUI + MVC · Masaüstü Akvaryumu', kilit: true, mount: el => window.Hafta13v2.mount(el), refresh: () => window.Hafta13v2.refresh() },
+    13: { screen: 'screen-w13', title: 'GUI + MVC · Odak Bahçem', mount: el => window.Hafta13.mount(el), refresh: () => window.Hafta13.refresh() },
     12: { screen: 'screen-w12', title: 'Asansör Atölyesi · Nesneler Birlikte Çalışıyor', mount: el => window.Hafta12.mount(el), refresh: () => window.Hafta12.refresh() },
     11: { screen: 'screen-w11', title: 'Özel Metotlar · Nesnegram', kilit: true, mount: el => window.Hafta11.mount(el), refresh: () => window.Hafta11.refresh() }
   };
 
+  const anahtar = k => (/^\d+$/.test(String(k)) ? +k : String(k));
   const screens = () => Array.from(document.querySelectorAll('#screen-home, [id^="screen-w"]'));
   function show(id) {
     screens().forEach(s => { s.hidden = s.id !== id; });
@@ -49,8 +52,13 @@
     let html = '';
     for (let n = 1; n <= TOTAL_WEEKS; n++) {
       if (SIMS[n]) {
-        const kilitli = SIMS[n].kilit && !(window.NYPKilit && window.NYPKilit.acikMi(n));
-        html += `<button class="week ${n === CURRENT_WEEK ? 'now' : 'open'}" data-week="${n}"><b>${n}</b><span>${n === CURRENT_WEEK ? 'Bu hafta · ' : ''}${kilitli ? '🔒 ' : ''}${SIMS[n].title}</span></button>`;
+        // Aynı haftanın ikinci uygulaması (ör. 13_v2) varsa o "bu hafta"dır, ilki yanında durur.
+        const ek = SIMS[n + '_v2'] ? n + '_v2' : null;
+        for (const k of ek ? [ek, n] : [n]) {
+          const kilitli = SIMS[k].kilit && !(window.NYPKilit && window.NYPKilit.acikMi(k));
+          const simdi = n === CURRENT_WEEK && (k === ek || !ek);
+          html += `<button class="week ${simdi ? 'now' : 'open'}" data-week="${k}"><b>${n}</b><span>${simdi ? 'Bu hafta · ' : ''}${kilitli ? '🔒 ' : ''}${SIMS[k].title}</span></button>`;
+        }
       } else if (n < CURRENT_WEEK) {
         html += `<div class="week past"><b>${n}</b><span>Simülasyon yok</span></div>`;
       } else {
@@ -61,15 +69,16 @@
   }
   document.getElementById('week-grid').addEventListener('click', e => {
     const b = e.target.closest('[data-week]');
-    if (b) openWeek(+b.dataset.week);
+    if (b) openWeek(anahtar(b.dataset.week));
   });
 
   window.NYP = { home, openWeek };
   renderWeeks();
-  document.getElementById('go-w12').addEventListener('click', () => openWeek(12));
+  const goV2 = document.getElementById('go-w13v2'); if (goV2) goV2.addEventListener('click', () => openWeek('13_v2'));
+  const go13 = document.getElementById('go-w13'); if (go13) go13.addEventListener('click', () => openWeek(13));
   function route() {
-    const m = /^#hafta(\d+)$/.exec(location.hash);
-    if (m && SIMS[+m[1]]) openWeek(+m[1]);
+    const m = /^#hafta(\d+(?:_v\d+)?)$/.exec(location.hash);
+    if (m && SIMS[anahtar(m[1])]) openWeek(anahtar(m[1]));
   }
   window.addEventListener('hashchange', route);
   route();

@@ -21,8 +21,12 @@ const KOK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const n = String(process.argv[2] || '').trim();
 const KAYNAKLAR = {
   10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'],
-  11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js']
+  11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'],
+  '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js']
 };
+// Firebase kayıt adı (kurallar yalnızca haftaNN kabul eder)
+const DBYOL = { '13_v2': 'hafta13' };
+const dbYol = DBYOL[n] || `hafta${n}`;
 if (!KAYNAKLAR[n]) { console.error('Kullanım: node araclar/kilitle.mjs <hafta>   (bilinen: ' + Object.keys(KAYNAKLAR).join(', ') + ')'); process.exit(1); }
 
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -36,7 +40,7 @@ let anahtar;
 if (fs.existsSync(anahtarYolu)) anahtar = fs.readFileSync(anahtarYolu, 'utf8').match(/[A-Z0-9]{4}(-[A-Z0-9]{4}){3}/)[0];
 else {
   anahtar = yeniAnahtar();
-  fs.writeFileSync(anahtarYolu, `${anahtar}\n\n# ${n}. haftanın ana anahtarı. GİZLİ: GitHub'a yükleme, öğrencilerle paylaşma.\n# Firebase → Realtime Database → kilit → hafta${n} → <istediğin ŞİFRE> = bu anahtar\n`);
+  fs.writeFileSync(anahtarYolu, `${anahtar}\n\n# ${n}. haftanın ana anahtarı. GİZLİ: GitHub'a yükleme, öğrencilerle paylaşma.\n# Firebase → Realtime Database → kilit → ${dbYol} → <istediğin ŞİFRE> = bu anahtar\n`);
   console.log('Yeni ana anahtar üretildi → ' + anahtarYolu);
 }
 
@@ -56,8 +60,8 @@ const b64 = u => Buffer.from(u).toString('base64');
 const cikti = `/* ${n}. HAFTA — şifreli içerik (kasa). Ders başında öğretmenin verdiği şifreyle açılır.
    Bu dosyayı elle değiştirme: araclar/kilitle.mjs ${n} ile yeniden üretilir. */
 window.NYP_KASA = window.NYP_KASA || {};
-window.NYP_KASA[${n}] = { v: 1, tur: ${TUR}, tuz: '${b64(tuz)}', iv: '${b64(iv)}', veri: '${b64(sifreli)}' };
+window.NYP_KASA[${JSON.stringify(n)}] = { v: 1, tur: ${TUR}, tuz: '${b64(tuz)}', iv: '${b64(iv)}', veri: '${b64(sifreli)}' };
 `;
 const hedef = path.join(KOK, `hafta${n}-kasa.js`);
 fs.writeFileSync(hedef, cikti);
-console.log(`hafta${n}-kasa.js yazıldı (${Math.round(cikti.length / 1024)} KB). Ana anahtar: ${anahtar}`);
+console.log(`hafta${n}-kasa.js yazıldı (${Math.round(cikti.length / 1024)} KB). Ana anahtar: ${anahtar}\nFirebase kaydı: kilit → ${dbYol} → <ŞİFRE> = ${anahtar}`);

@@ -18,7 +18,10 @@ window.NYPKilit = (function () {
   'use strict';
 
   const DB = 'https://nyp-galaktik-barinak-default-rtdb.europe-west1.firebasedatabase.app';
-  const GLOBAL = { 10: 'Hafta10', 11: 'Hafta11' };
+  const GLOBAL = { 10: 'Hafta10', 11: 'Hafta11', '13_v2': 'Hafta13v2' };
+  // Veritabanındaki kayıt adı (kurallar yalnızca haftaNN kabul eder): 13_v2 → kilit/hafta13
+  const DBYOL = { '13_v2': 'hafta13' };
+  const etiket = n => String(n).replace(/_v\d+$/, '');
   const ANAHTAR_RE = /^[A-Z0-9]{4}-?[A-Z0-9]{4}-?[A-Z0-9]{4}-?[A-Z0-9]{4}$/;
   const yerel = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -93,7 +96,7 @@ window.NYPKilit = (function () {
   async function veritabani(n, sifre) {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 10000);
     let r;
-    try { r = await fetch(`${DB}/kilit/hafta${n}/${encodeURIComponent(sifre)}.json`, { signal: ac.signal, cache: 'no-store' }); }
+    try { r = await fetch(`${DB}/kilit/${DBYOL[n] || 'hafta' + n}/${encodeURIComponent(sifre)}.json`, { signal: ac.signal, cache: 'no-store' }); }
     catch (_) { throw new Error('Veritabanına ulaşılamadı. İnternetini kontrol et; olmazsa hocandan yedek anahtarı iste.'); }
     finally { clearTimeout(t); }
     if (r.status === 401 || r.status === 403) throw new Error('Veritabanı kilit okumaya izin vermiyor. (Hocan: Firebase kurallarını yayınlamalı.)');
@@ -123,7 +126,8 @@ window.NYPKilit = (function () {
   }
 
   async function yerelAc(n) {
-    const dosyalar = { 10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'], 11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'] }[n] || [];
+    const dosyalar = { 10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'], 11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'],
+      '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js'] }[n] || [];
     for (const d of dosyalar) {
       const r = await fetch(d + '?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(d + ' bulunamadı (bu bilgisayarda _gizli klasörü yok mu?).');
@@ -137,7 +141,7 @@ window.NYPKilit = (function () {
     el.innerHTML = `<div class="nk"><div class="nk-kart"><p>Kilit kontrol ediliyor…</p></div></div>`;
     if (await otomatik(n)) { onAcik(); return; }
     el.innerHTML = `<div class="nk"><div class="nk-kart" id="nk-kart">${KAPI}
-      <h2>${n}. Hafta kilitli</h2>
+      <h2>${etiket(n)}. Hafta kilitli</h2>
       <p>Hocan dersin başında bu haftanın <b>şifresini</b> söyleyecek. Şifreyi yaz, kapı açılsın.</p>
       <form class="nk-row" id="nk-form" autocomplete="off"><input id="nk-in" maxlength="24" placeholder="ŞİFRE" aria-label="Haftanın şifresi" autocapitalize="characters" spellcheck="false"><button id="nk-btn">🔓 Aç</button></form>
       <div class="nk-msg" id="nk-msg" role="status"></div>

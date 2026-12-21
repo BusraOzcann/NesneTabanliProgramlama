@@ -1,0 +1,135 @@
+{
+  "labs": [
+    "import tkinter as tk\n\npencere = tk.Tk()\npencere.title(\"İlk pencerem\")\npencere.configure(bg=\"#eaf5f0\")\netiket = tk.Label(pencere, text=\"Merhaba\", fg=\"#20765f\", bg=\"#eaf5f0\", font=(\"Arial\", 22))\netiket.pack(padx=24, pady=30)\npencere.mainloop()\n",
+    "import tkinter as tk\n\npencere = tk.Tk()\npencere.title(\"Bir tıklama, bir olay\")\netiket = tk.Label(pencere, text=\"Bir tıklama bekliyorum\", font=(\"Arial\", 16))\netiket.pack(padx=20, pady=24)\n\ndef sula():\n    # Etiketin yazısını \"Bir yaprak büyüdü!\" yap.\n    pass\n\ndugme = tk.Button(pencere, text=\"Sula\", command=sula)\ndugme.pack(pady=16)\npencere.mainloop()\n",
+    "import tkinter as tk\n\npencere = tk.Tk()\npencere.title(\"Bitkime bir isim\")\ngirdi = tk.Entry(pencere)\ngirdi.pack(padx=24, pady=18)\netiket = tk.Label(pencere, text=\"Bitkimin adı\")\netiket.pack(pady=10)\n\ndef adlandir():\n    # Giriş kutusunu .get() ile oku ve etikete yaz.\n    pass\n\ndugme = tk.Button(pencere, text=\"İsmi kullan\", command=adlandir)\ndugme.pack(pady=12)\npencere.mainloop()\n"
+  ],
+  "files": {
+    "model.py": "class OdakModeli:\n    def __init__(self, dakika=25):\n        # Pozitif tam sayı dakika kabul et. Geçersizse ValueError.\n        # toplam_saniye, kalan_saniye, calisiyor, tamamlanan oluştur.\n        pass\n\n    def baslat(self):\n        # Biten oturumu yeniden başlatırken kalan süreyi yenile.\n        pass\n\n    def duraklat(self):\n        pass\n\n    def sifirla(self):\n        # Süreyi yenile; tamamlanan oturum sayısını koru.\n        pass\n\n    def bir_saniye(self):\n        # Yalnızca çalışıyorsa azalt. Sıfırda dur ve bir kez say.\n        pass\n",
+    "view.py": "import tkinter as tk\nfrom bahce_cizim import bitki_ciz\n\n\nclass BahceGorunumu:\n    def __init__(self, pencere):\n        self.pencere = pencere\n        self.tema = \"#20765f\"  # Kendi rengini seçebilirsin.\n        pencere.title(\"Odak Bahçem\")\n        pencere.geometry(\"500x690\")\n        pencere.configure(bg=\"#f5f8f5\")\n        self.baslik = tk.Label(pencere, text=\"Misket'in bahçesi\", bg=\"#f5f8f5\", fg=self.tema, font=(\"Arial\", 22, \"bold\"))\n        self.baslik.pack(pady=14)\n        self.tuval = tk.Canvas(pencere, width=440, height=300, bg=\"#eaf5f0\", highlightthickness=0)\n        self.tuval.pack(padx=16, pady=4)\n        bitki_ciz(self.tuval, 0, self.tema)\n        self.sure_etiketi = tk.Label(pencere, text=\"--:--\", font=(\"Arial\", 38, \"bold\"), fg=self.tema, bg=\"#f5f8f5\")\n        self.sure_etiketi.pack(pady=8)\n        self.durum_etiketi = tk.Label(pencere, text=\"Hazır\", font=(\"Arial\", 12), bg=\"#f5f8f5\", fg=\"#53665b\")\n        self.durum_etiketi.pack()\n        dugmeler = tk.Frame(pencere, bg=\"#f5f8f5\")\n        dugmeler.pack(pady=18)\n        self.baslat_dugmesi = tk.Button(dugmeler, text=\"Başlat\", bg=\"#d7ebdf\", fg=self.tema, padx=16, pady=10)\n        self.baslat_dugmesi.pack(side=\"left\", padx=4)\n        self.duraklat_dugmesi = tk.Button(dugmeler, text=\"Duraklat\", padx=12, pady=10)\n        self.duraklat_dugmesi.pack(side=\"left\", padx=4)\n        self.sifirla_dugmesi = tk.Button(dugmeler, text=\"Sıfırla\", padx=12, pady=10)\n        self.sifirla_dugmesi.pack(side=\"left\", padx=4)\n        self.oturum_etiketi = tk.Label(pencere, text=\"Tamamlanan oturum: 0\", bg=\"#f5f8f5\", fg=\"#53665b\", font=(\"Arial\", 11))\n        self.oturum_etiketi.pack(pady=8)\n\n    def guncelle(self, model):\n        # 1. Kalan süreyi MM:SS biçiminde sure_etiketi'ne yaz.\n        # 2. Durumu ve tamamlanan oturum sayısını göster.\n        # 3. İlerlemeye göre bitki_ciz(self.tuval, asama, self.tema) çağır.\n        pass\n",
+    "controller.py": "class BahceDenetleyici:\n    def __init__(self, model, view):\n        self.model = model\n        self.view = view\n        self._zamanlayici = None\n        # command=fonksiyon: burada parantez kullanılmaz.\n        view.baslat_dugmesi.config(command=self.baslat)\n        view.duraklat_dugmesi.config(command=self.duraklat)\n        view.sifirla_dugmesi.config(command=self.sifirla)\n        view.guncelle(model)\n        view.pencere.protocol(\"WM_DELETE_WINDOW\", self.kapat)\n\n    def baslat(self):\n        # Modeli başlat, görünümü güncelle, _planla() çağır.\n        pass\n\n    def duraklat(self):\n        # Modeli duraklat, _iptal() çağır, görünümü güncelle.\n        pass\n\n    def sifirla(self):\n        # Bekleyen işi iptal et, modeli sıfırla, görünümü güncelle.\n        pass\n\n    def _tik(self):\n        # Çağrılan iş artık beklemiyor: self._zamanlayici = None\n        # Bir saniyeyi işle, görünümü güncelle, gerekiyorsa yeniden planla.\n        pass\n\n    # Bu üç yardımcı metot hazır verildi.\n    def _planla(self):\n        if self.model.calisiyor and self._zamanlayici is None:\n            self._zamanlayici = self.view.pencere.after(1000, self._tik)\n\n    def _iptal(self):\n        if self._zamanlayici is not None:\n            self.view.pencere.after_cancel(self._zamanlayici)\n            self._zamanlayici = None\n\n    def kapat(self):\n        self._iptal()\n        self.view.pencere.destroy()\n"
+  },
+  "stages": [
+    {
+      "id": "lab0",
+      "title": "İlk penceren",
+      "phase": "GUI laboratuvarı",
+      "concept": "Pencere · widget · görünüm",
+      "file": "lab0",
+      "method": "",
+      "brief": "GUI, kullanıcının gördüğü pencere ve içindeki nesnelerdir. İlk pencerende bir etiketi değiştir.",
+      "rules": [
+        "Label içindeki Merhaba yazısını Odak Bahçem yap.",
+        "Etiketin rengini fg, arka planını bg ile değiştirmeyi dene. Renkler #20765f gibi yazılır.",
+        "Kodu çalıştır. Sağdaki pencere senin Tkinter nesnelerinden oluşur."
+      ],
+      "hint": "tk.Label(..., text=\"Odak Bahçem\", fg=\"#20765f\") bir etiket nesnesi oluşturur. pack() onu pencereye yerleştirir.",
+      "explain": "Tk ana pencereyi, Label bir yazıyı temsil eder. Aynı sınıftan farklı özellikleri olan birden fazla etiket oluşturabilirsin."
+    },
+    {
+      "id": "lab1",
+      "title": "Tıklamanın hikâyesi",
+      "phase": "GUI laboratuvarı",
+      "concept": "Olay · callback · command",
+      "file": "lab1",
+      "method": "sula",
+      "brief": "Program artık kullanıcıdan bir olay bekliyor. Sula düğmesine tıklanınca bir fonksiyon çalışacak.",
+      "rules": [
+        "sula() fonksiyonunu tamamla: etiketin yazısı Bir yaprak büyüdü! olsun.",
+        "command=sula bağlantısını koru. command=sula() yazarsan fonksiyonu tıklamadan çağırmış olursun.",
+        "Önizlemede Sula düğmesine bas; yazının o anda değiştiğini gözle."
+      ],
+      "hint": "Var olan bir widget'ı etiket.config(text=\"Bir yaprak büyüdü!\") ile güncelleyebilirsin.",
+      "explain": "Olay döngüsü tıklamayı alır, command ile kayıtlı callback'i çağırır; callback arayüzü günceller. GUI programının akışı yalnızca yukarıdan aşağıya değildir."
+    },
+    {
+      "id": "lab2",
+      "title": "Kullanıcı da konuşsun",
+      "phase": "GUI laboratuvarı",
+      "concept": "Entry · veri okuma · olay",
+      "file": "lab2",
+      "method": "adlandir",
+      "brief": "Şimdi bitkinin adını kullanıcı belirlesin. Giriş kutusu veri toplar; düğmenin görevi bu veriyi kullanmaktır.",
+      "rules": [
+        "adlandir() içinde girdi.get() ile yazılan adı oku.",
+        "etiket.config(...) ile o adı etikette göster.",
+        "Önizlemeye kendi bitki adını yaz ve İsmi kullan düğmesine bas."
+      ],
+      "hint": "ad = girdi.get() satırı bir metin döndürür. Ardından etiket.config(text=ad) yazabilirsin.",
+      "explain": "Giriş kutusunun değişmesi ile verinin kullanılması ayrı olaylardır. Kullanıcı düğmeye basana kadar etiketi değiştirmiyoruz."
+    },
+    {
+      "id": "app0",
+      "title": "Bahçenin hafızası",
+      "phase": "Kendi uygulaman",
+      "concept": "Model · arayüzden bağımsız durum",
+      "file": "model.py",
+      "method": "__init__",
+      "brief": "Odak Bahçem'i üç parçaya ayırıyoruz. Model süreyi bilir; ekranda hangi düğmenin bulunduğunu bilmez.",
+      "rules": [
+        "Pozitif tam sayı dakika kabul et; geçersiz değerde ValueError yükselt. toplam_saniye ve kalan_saniye dakika × 60 olsun.",
+        "calisiyor başlangıçta False, tamamlanan 0 olsun. baslat, duraklat ve sifirla metotlarını tamamla.",
+        "bir_saniye yalnızca çalışırken süreyi 1 azaltsın. Sıfırda dursun ve tamamlanan değerini yalnızca bir kez artırsın.",
+        "Biten oturum tekrar başlatılabilsin. Sıfırlama süreyi yenilesin, tamamlanan sayısını korusun. Model'de Tkinter kullanma."
+      ],
+      "hint": "Başlatırken kalan_saniye == 0 ise önce süreyi yenile. Bir saniye işlerken calisiyor ve kalan_saniye > 0 koşullarını birlikte denetle.",
+      "explain": "Model'i herhangi bir pencere açmadan test edebiliriz. Aynı model daha sonra farklı bir arayüzle de kullanılabilir."
+    },
+    {
+      "id": "app1",
+      "title": "Bir durum, bir görünüm",
+      "phase": "Kendi uygulaman",
+      "concept": "View · widget nesneleri · Canvas",
+      "file": "view.py",
+      "method": "guncelle",
+      "brief": "View, Model'deki bilgiyi görünür yapar. Bahçe çiziminin yardımcısı hazır; sen bu çizime ne zaman hangi aşamanın gösterileceğini söyleyeceksin.",
+      "rules": [
+        "guncelle(model) içinde sure_etiketi'ne MM:SS yaz. Örnek: 65 saniye → 01:05.",
+        "Durum yazıları: başlangıç Hazır; çalışırken Odaklanıyorum; duraklayınca Duraklatıldı; süre bitince Mola zamanı.",
+        "oturum_etiketi'ne Tamamlanan oturum: N yaz.",
+        "asama = min(4, int((toplam_saniye - kalan_saniye) * 4 / toplam_saniye)) hesapla ve bitki_ciz çağır. Model'in süre değerlerini değiştirme.",
+        "İstersen başlıkta bitkinin adını, self.tema içinde rengini değiştir."
+      ],
+      "hint": "dakika, saniye = divmod(model.kalan_saniye, 60) ve f\"{dakika:02d}:{saniye:02d}\" kullan. Label nesneleri .config(text=...) ile güncellenir.",
+      "explain": "Model durumu saklar, View onu gösterir. Canvas üzerindeki her yaprak bir çizim nesnesidir; çizim yardımcısı masaüstünde de aynı sonucu üretir."
+    },
+    {
+      "id": "app2",
+      "title": "Düğmeler iş başında",
+      "phase": "Kendi uygulaman",
+      "concept": "Controller · nesneler arası iletişim",
+      "file": "controller.py",
+      "method": "baslat",
+      "brief": "Controller, düğmedeki olayı Model'in işlemine dönüştürür. View ile Model'in arasındaki bağlantıyı kur.",
+      "rules": [
+        "baslat: modeli başlat, görünümü güncelle ve _planla() çağır.",
+        "duraklat: modeli duraklat, _iptal() çağır ve görünümü güncelle.",
+        "sifirla: bekleyen işi iptal et, modeli sıfırla ve görünümü güncelle.",
+        "Hazır _planla yardımcısı aynı anda ikinci bir zamanlayıcı açılmasını engeller. Düğmelere birkaç kez basmayı dene."
+      ],
+      "hint": "self.model.baslat(), self.view.guncelle(self.model) ve self._planla() üç ayrı sorumluluğu bir araya getirir. command bağlantıları yapıcı metotta hazır.",
+      "explain": "Düğme Model'i doğrudan değiştirmiyor: Button olayı Controller'a gider, Model güncellenir ve View yeniden çizilir."
+    },
+    {
+      "id": "app3",
+      "title": "Bahçen büyüsün",
+      "phase": "Kendi uygulaman",
+      "concept": "after · olay döngüsü · tamamlanan MVC",
+      "file": "controller.py",
+      "method": "_tik",
+      "brief": "Son bağlantı: pencereyi dondurmadan her saniye bir olay üret. Bahçen artık bilgisayarında kullanabileceğin bir uygulama olacak.",
+      "rules": [
+        "_tik başında self._zamanlayici = None yap. Çalışan callback artık bekleyen bir iş değildir.",
+        "self.model.bir_saniye() çalıştır, görünümü güncelle, sonra _planla() çağır. Model durmuşsa yardımcı metot yeni iş açmaz.",
+        "time.sleep veya sonsuz döngü kullanma. Pencere kendi olay döngüsünü sürdürebilmeli.",
+        "Başlat, duraklat, sıfırla ve yeniden başlat akışını dene. Önizlemedeki 1 dakika ilerlet düğmesi uzun beklemeden bitki gelişimini görmeni sağlar.",
+        "Tüm aşamalar geçince masaüstü ZIP'i ve okul numaralı PDF açılır."
+      ],
+      "hint": "after(1000, callback) fonksiyonu yaklaşık bir saniye sonrasına iş kaydeder ve hemen geri döner. Hazır _planla metodu bu çağrıyı senin yerine yapıyor.",
+      "explain": "Başlat → Controller → Model → View → after → yeni olay. Böylece arayüz düğmelere yanıt vermeye devam eder. Masaüstü sürümünde pencereyi kapatmak zamanlayıcıyı da iptal eder."
+    }
+  ],
+  "helper": "\"\"\"Hazır çizim yardımcısı. Tarayıcıda ve gerçek Tkinter Canvas üzerinde çalışır.\"\"\"\n\n\ndef bitki_ciz(tuval, asama, tema=\"#20765f\"):\n    asama = max(0, min(4, int(asama)))\n    tuval._bahce_asamasi = asama\n    tuval.delete(\"all\")\n    tuval.create_rectangle(0, 0, 440, 300, fill=\"#eaf5f0\", outline=\"\")\n    tuval.create_oval(325, 25, 380, 80, fill=\"#f3d58a\", outline=\"\")\n    for x, y in [(52, 42), (76, 36), (100, 44), (280, 68), (305, 60), (330, 70)]:\n        tuval.create_oval(x, y, x + 42, y + 23, fill=\"#ffffff\", outline=\"\")\n    tuval.create_oval(-80, 235, 290, 400, fill=\"#d4e8dc\", outline=\"\")\n    tuval.create_oval(190, 244, 530, 410, fill=\"#c2decf\", outline=\"\")\n    tuval.create_oval(156, 266, 284, 283, fill=\"#a8c5b6\", outline=\"\")\n    tuval.create_polygon(170, 214, 270, 214, 258, 272, 182, 272, fill=\"#c67d59\", outline=\"\")\n    tuval.create_rectangle(164, 207, 276, 222, fill=\"#db9770\", outline=\"\")\n    tuval.create_oval(173, 205, 267, 217, fill=\"#6e4b3a\", outline=\"\")\n    tuval.create_line(220, 214, 220, 202 - asama * 25, fill=tema, width=7)\n    if asama == 0:\n        tuval.create_oval(207, 195, 220, 208, fill=tema, outline=\"\")\n        tuval.create_oval(221, 191, 235, 205, fill=\"#64a887\", outline=\"\")\n    for i in range(asama):\n        y = 186 - i * 25\n        tuval.create_oval(172 - i * 3, y - 24, 221, y + 3, fill=tema, outline=\"\")\n        tuval.create_oval(220, y - 35, 270 + i * 2, y - 7, fill=\"#6cad87\", outline=\"\")\n        tuval.create_line(188, y - 13, 220, y + 1, fill=\"#b4d7bb\", width=2)\n    if asama == 4:\n        for x, y in [(207, 75), (225, 75), (198, 89), (233, 89), (215, 100)]:\n            tuval.create_oval(x, y, x + 20, y + 20, fill=\"#edb8ae\", outline=\"\")\n        tuval.create_oval(214, 86, 234, 106, fill=\"#f3d58a\", outline=\"\")\n    tuval.create_text(220, 291, text=[\"Bir tohumla başla\", \"İlk yaprak\", \"Kök salıyorsun\", \"Büyümeye devam\", \"Bir odak, bir çiçek\"][asama], fill=\"#355f4d\", font=(\"Arial\", 10))\n",
+  "main": "import tkinter as tk\nfrom model import OdakModeli\nfrom view import BahceGorunumu\nfrom controller import BahceDenetleyici\n\n\ndef main():\n    pencere = tk.Tk()\n    model = OdakModeli(25)  # Çalışma süresini dakika olarak değiştir.\n    view = BahceGorunumu(pencere)\n    controller = BahceDenetleyici(model, view)\n    pencere.mainloop()\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "readme": "ODAK BAHÇEM — KENDİ MASAÜSTÜ UYGULAMAM\n\n1. ZIP dosyasının tamamını bir klasöre çıkar. Dosyaları aynı klasörde tut.\n2. Bilgisayarında Python 3 ve Tkinter bulunmalı.\n3. Terminali bu klasörde aç; Windows'ta py main.py, macOS/Linux'ta python3 main.py çalıştır.\n4. Tkinter kurulumu kontrolü: python3 -m tkinter (Windows: py -m tkinter).\n   Bir deneme penceresi açılmalı. _tkinter bulunamadı hatasında Python dağıtımına uygun Tkinter paketini kur.\n\nmodel.py: süre, çalışma durumu ve tamamlanan oturumlar.\nview.py: etiketler, düğmeler ve bahçe görünümü.\ncontroller.py: olaylar ve zamanlayıcı bağlantısı.\nbahce_cizim.py: derste hazır verilen çizim yardımcısı.\nmain.py: uygulamayı birleştiren giriş dosyası.\n\nmain.py içindeki OdakModeli(25) çalışma süresini belirler.\nview.py içindeki başlık ve tema senin tercihlerindir.\nOturumlar pencere açıkken tutulur; uygulama kapanınca sıfırlanır.\nBu paket çalıştırılabilir Python kaynak kodudur; bağımsız bir .exe/.app değildir.\nHarici pip paketi veya internet bağlantısı gerekmez; Tkinter gerekir.\n"
+}
