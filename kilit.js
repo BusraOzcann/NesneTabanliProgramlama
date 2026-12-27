@@ -18,7 +18,7 @@ window.NYPKilit = (function () {
   'use strict';
 
   const DB = 'https://nyp-galaktik-barinak-default-rtdb.europe-west1.firebasedatabase.app';
-  const GLOBAL = { 10: 'Hafta10', 11: 'Hafta11', '13_v2': 'Hafta13v2' };
+  const GLOBAL = { 10: 'Hafta10', 11: 'Hafta11', '13_v2': 'Hafta13v2', 14: 'Hafta14' };
   // Veritabanındaki kayıt adı (kurallar yalnızca haftaNN kabul eder): 13_v2 → kilit/hafta13
   const DBYOL = { '13_v2': 'hafta13' };
   const etiket = n => String(n).replace(/_v\d+$/, '');
@@ -127,7 +127,8 @@ window.NYPKilit = (function () {
 
   async function yerelAc(n) {
     const dosyalar = { 10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'], 11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'],
-      '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js'] }[n] || [];
+      '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js'],
+      14: ['_gizli/hafta14-veri.js', '_gizli/hafta14-py.js', '_gizli/hafta14-ders.js', '_gizli/hafta14.js'] }[n] || [];
     for (const d of dosyalar) {
       const r = await fetch(d + '?t=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(d + ' bulunamadı (bu bilgisayarda _gizli klasörü yok mu?).');

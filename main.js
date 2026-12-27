@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  const CURRENT_WEEK = 13;
+  const CURRENT_WEEK = 14;
   const TOTAL_WEEKS = 14;
   const SIMS = {
     4: { screen: 'screen-w4', title: 'UML · Dino Vadisi', mount: el => window.Hafta4.mount(el), refresh: () => window.Hafta4.refresh() },
@@ -14,6 +14,7 @@
     8: { screen: 'screen-w8', title: 'OOP + UML · Kronos Ajansı', mount: el => window.Hafta8.mount(el), refresh: () => window.Hafta8.refresh() },
     9: { screen: 'screen-w9', title: 'Kalıtım · Galaktik Barınak', mount: el => window.Hafta9.mount(el), refresh: () => window.Hafta9.refresh() },
     10: { screen: 'screen-w10', title: 'İstisnalar · Kayıp Kaynak Kodu', kilit: true, mount: el => window.Hafta10.mount(el), refresh: () => window.Hafta10.refresh() },
+    14: { screen: 'screen-w14', title: 'Fare olayları + Kalıtım · Kartopu Odası', kilit: true, mount: el => window.Hafta14.mount(el), refresh: () => window.Hafta14.refresh() },
     '13_v2': { screen: 'screen-w13v2', title: 'GUI + MVC · Masaüstü Akvaryumu', kilit: true, mount: el => window.Hafta13v2.mount(el), refresh: () => window.Hafta13v2.refresh() },
     13: { screen: 'screen-w13', title: 'GUI + MVC · Odak Bahçem', mount: el => window.Hafta13.mount(el), refresh: () => window.Hafta13.refresh() },
     12: { screen: 'screen-w12', title: 'Asansör Atölyesi · Nesneler Birlikte Çalışıyor', mount: el => window.Hafta12.mount(el), refresh: () => window.Hafta12.refresh() },
@@ -75,6 +76,7 @@
   window.NYP = { home, openWeek };
   renderWeeks();
   const goV2 = document.getElementById('go-w13v2'); if (goV2) goV2.addEventListener('click', () => openWeek('13_v2'));
+  const go14 = document.getElementById('go-w14'); if (go14) go14.addEventListener('click', () => openWeek(14));
   const go13 = document.getElementById('go-w13'); if (go13) go13.addEventListener('click', () => openWeek(13));
   function route() {
     const m = /^#hafta(\d+(?:_v\d+)?)$/.exec(location.hash);

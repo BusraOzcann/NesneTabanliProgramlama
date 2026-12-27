@@ -22,7 +22,8 @@ const n = String(process.argv[2] || '').trim();
 const KAYNAKLAR = {
   10: ['_gizli/hafta10-py.js', '_gizli/hafta10.js'],
   11: ['_gizli/hafta11-py.js', '_gizli/hafta11.js'],
-  '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js']
+  '13_v2': ['_gizli/hafta13_v2-veri.js', '_gizli/hafta13_v2-py.js', '_gizli/hafta13_v2-ders.js', '_gizli/hafta13_v2.js'],
+  14: ['_gizli/hafta14-veri.js', '_gizli/hafta14-py.js', '_gizli/hafta14-ders.js', '_gizli/hafta14.js']
 };
 // Firebase kayıt adı (kurallar yalnızca haftaNN kabul eder)
 const DBYOL = { '13_v2': 'hafta13' };
